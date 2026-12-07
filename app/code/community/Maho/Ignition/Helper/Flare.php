@@ -6,7 +6,8 @@ use Spatie\FlareClient\Flare;
 
 class Maho_Ignition_Helper_Flare extends Mage_Core_Helper_Abstract
 {
-    protected $_moduleName = 'Maho_Ignition';
+    #[\Override]
+    protected ?string $_moduleName = 'Maho_Ignition';
 
     public const XML_PATH_FLARE_ENABLED = 'dev/maho_ignition/enable_flare';
     public const XML_PATH_FLARE_API_KEY = 'dev/maho_ignition/flare_api_key';
