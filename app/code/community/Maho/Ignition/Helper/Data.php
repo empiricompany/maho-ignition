@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 class Maho_Ignition_Helper_Data extends Mage_Core_Helper_Abstract
 {
-    #[\Override]
-    protected ?string $_moduleName = 'Maho_Ignition';
-
     public const XML_PATH_ENABLED = 'dev/maho_ignition/enabled';
     public const XML_PATH_THEME = 'dev/maho_ignition/theme';
     public const XML_PATH_EDITOR = 'dev/maho_ignition/editor';

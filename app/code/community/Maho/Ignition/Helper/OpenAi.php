@@ -6,9 +6,6 @@ use Composer\InstalledVersions;
 
 class Maho_Ignition_Helper_OpenAi extends Mage_Core_Helper_Abstract
 {
-    #[\Override]
-    protected ?string $_moduleName = 'Maho_Ignition';
-
     public const XML_PATH_OPENAI_ENABLED = 'dev/maho_ignition/enable_openai';
     public const XML_PATH_OPENAI_KEY = 'dev/maho_ignition/openai_api_key';
 
