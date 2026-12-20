@@ -7,7 +7,12 @@ class Maho_Ignition_ConfigController extends Mage_Core_Controller_Front_Action
     #[\Override]
     public function preDispatch(): static
     {
-        $this->_publicActions = ['update'];
+        // 26.11 declares _publicActions untyped and 27.x typed; neither declaration
+        // can be repeated in a child that supports both, and 26.9 has no property.
+        $reflection = new ReflectionObject($this);
+        if ($reflection->hasProperty('_publicActions')) {
+            $reflection->getProperty('_publicActions')->setValue($this, ['update']);
+        }
 
         return parent::preDispatch();
     }
