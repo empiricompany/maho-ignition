@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace Maho\Ignition\Tests;
 
 use Maho\Config\Observer as ObserverAttribute;
-use Maho_Ignition_Controller_Router;
+use Maho\Config\Route as RouteAttribute;
+use Maho_Ignition_ConfigController;
 use Maho_Ignition_Helper_Flare;
 use Maho_Ignition_Model_Observer_HandleIgnitionException;
 use Maho_Ignition_Model_Observer_HandleIgnitionRegister;
@@ -19,7 +20,7 @@ final class ModuleStructureTest extends TestCase
         self::assertTrue(class_exists(Maho_Ignition_Helper_Flare::class));
         self::assertTrue(class_exists(Maho_Ignition_Model_Observer_HandleIgnitionRegister::class));
         self::assertTrue(class_exists(Maho_Ignition_Model_Observer_HandleIgnitionException::class));
-        self::assertTrue(class_exists(Maho_Ignition_Controller_Router::class));
+        self::assertTrue(class_exists(Maho_Ignition_ConfigController::class));
     }
 
     /**
@@ -35,10 +36,17 @@ final class ModuleStructureTest extends TestCase
             ['mage_run_exception', 'mage_run_installed_exception'],
             self::observedEvents(Maho_Ignition_Model_Observer_HandleIgnitionException::class, 'execute'),
         );
-        self::assertSame(
-            ['controller_front_init_routers'],
-            self::observedEvents(Maho_Ignition_Controller_Router::class, 'initControllerRouters'),
-        );
+    }
+
+    public function testConfigEndpointIsDeclaredWithRouteAttribute(): void
+    {
+        $attributes = (new ReflectionMethod(Maho_Ignition_ConfigController::class, 'updateAction'))
+            ->getAttributes(RouteAttribute::class);
+
+        self::assertCount(1, $attributes);
+        $route = $attributes[0]->newInstance();
+        self::assertSame('/_ignition/update-config', $route->path);
+        self::assertSame(['POST'], $route->methods);
     }
 
     /**

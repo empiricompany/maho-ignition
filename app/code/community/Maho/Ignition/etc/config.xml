@@ -17,17 +17,6 @@
             </maho_ignition>
         </models>
         </global>
-    <frontend>
-        <routers>
-            <ignition>
-                <use>ignition_router</use>
-                <args>
-                    <module>Maho_Ignition</module>
-                    <frontName>_ignition</frontName>
-                </args>
-            </ignition>
-        </routers>
-	</frontend>
     <default>
         <dev>
             <maho_ignition>

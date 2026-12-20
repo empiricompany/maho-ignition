@@ -4,22 +4,63 @@ declare(strict_types=1);
 
 class Maho_Ignition_ConfigController extends Mage_Core_Controller_Front_Action
 {
+    /**
+     * The Ignition error page posts settings without a form key.
+     */
+    protected ?array $_publicActions = ['update'];
+
+    #[Maho\Config\Route('/_ignition/update-config', methods: ['POST'])]
     public function updateAction(): void
     {
-        /** @var array<string> $params */
-        $params = $this->getRequest()->getParams();
-        $result = $this->updateConfig($params);
         $response = $this->getResponse();
+        if (!$response instanceof Mage_Core_Controller_Response_Http) {
+            return;
+        }
+
+        $request = $this->getRequest();
+        if (!$request instanceof Mage_Core_Controller_Request_Http) {
+            return;
+        }
+
+        $response->setHeader('Content-type', 'application/json');
+
+        /** @var Maho_Ignition_Helper_Data $helper */
+        $helper = Mage::helper('maho_ignition');
+        if (!$helper->shouldPrintIgnition()) {
+            $response->setHttpResponseCode(404);
+            $response->setBody('false');
+            return;
+        }
+
+        $rawBody = $request->getRawBody();
+        if ($rawBody === false) {
+            $response->setHttpResponseCode(400);
+            $response->setBody('false');
+            return;
+        }
+
+        try {
+            $decoded = Mage::helper('core')->jsonDecode($rawBody);
+        } catch (JsonException) {
+            $response->setHttpResponseCode(400);
+            $response->setBody('false');
+            return;
+        }
+
+        if (!is_array($decoded)) {
+            $response->setHttpResponseCode(400);
+            $response->setBody('false');
+            return;
+        }
+
+        /** @var array<string> $params */
+        $params = $decoded;
+        $result = $this->updateConfig($params);
         if (!$result) {
             $response->setHttpResponseCode(400);
         }
 
-        $response->setHeader('Content-type', 'application/json');
-        $encodedResult = json_encode($result);
-        if ($encodedResult === false) {
-            $encodedResult = $result ? 'true' : 'false';
-        }
-        $response->setBody($encodedResult);
+        $response->setBody(Mage::helper('core')->jsonEncode($result));
     }
 
     /**

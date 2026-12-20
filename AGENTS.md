@@ -24,7 +24,6 @@ app/code/community/Maho/Ignition/etc/config.xml      # Module configuration and 
 app/code/community/Maho/Ignition/etc/system.xml      # Admin configuration, theme/editor
 app/code/community/Maho/Ignition/Model/Observer/     # Exception and registration observers
 app/code/community/Maho/Ignition/Helper/             # Configuration, Flare, and OpenAI helpers
-app/code/community/Maho/Ignition/Controller/         # Router
 app/code/community/Maho/Ignition/controllers/        # Controllers
 tests/                                                # PHPUnit suite
 phpunit.xml                                           # PHPUnit configuration
