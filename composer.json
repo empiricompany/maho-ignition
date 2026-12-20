@@ -11,7 +11,7 @@
         "flare"
     ],
     "require": {
-        "php": ">=8.3",
+        "php": ">=8.5.1",
         "composer-runtime-api": "^2.0",
         "spatie/ignition": "^1.15.1"
     },
@@ -46,7 +46,7 @@
             "mahocommerce/maho-composer-plugin": true
         },
         "platform": {
-            "php": "8.3"
+            "php": "8.5.1"
         }
     },
     "extra": {
