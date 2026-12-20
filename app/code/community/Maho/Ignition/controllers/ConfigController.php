@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 class Maho_Ignition_ConfigController extends Mage_Core_Controller_Front_Action
 {
-    /**
-     * The Ignition error page posts settings without a form key.
-     *
-     * @var string[]
-     */
-    protected ?array $_publicActions = ['update'];
+    #[\Override]
+    public function preDispatch(): static
+    {
+        $this->_publicActions = ['update'];
+
+        return parent::preDispatch();
+    }
 
     #[Maho\Config\Route('/_ignition/update-config', methods: ['POST'])]
     public function updateAction(): void
