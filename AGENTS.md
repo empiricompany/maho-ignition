@@ -1,7 +1,7 @@
 
 This package integrates Spatie Ignition with Maho Commerce to provide error pages and
 diagnostics for installation and runtime errors, with optional OpenAI and Flare support.
-Keep changes scoped to this package, compatible with PHP 8.3+, and consistent with Maho's
+Keep changes scoped to this package, compatible with PHP 8.5.1+, and consistent with Maho's
 module/MVC architecture.
 
 ## Essential Rules
@@ -39,6 +39,11 @@ composer.json                                         # Authoritative package sc
 Pushing a tag that is a plain semantic version (e.g. `1.0.0`, **without** the `v`
 prefix) triggers `.github/workflows/release.yml`, which publishes a GitHub
 release with generated notes. Harbor uses the `v` prefix; this package does not.
+
+Before creating a tag, push the release commit to `main` and verify that every
+GitHub Actions workflow on that commit is green. Tags are immutable: never tag
+a commit with failing CI. If a tag already exists with failing checks, fix on
+`main` and cut a new patch tag instead of moving the existing one.
 
 ## Package Utility Commands
 

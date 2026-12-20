@@ -1,7 +1,7 @@
 # Maho Ignition
 ![Maho Commerce](https://img.shields.io/badge/Maho_Commerce-module-orange)
 ![License](https://img.shields.io/badge/license-OSL--3.0-blue)
-![PHP](https://img.shields.io/badge/php-%3E%3D8.3-8892BF)
+![PHP](https://img.shields.io/badge/php-%3E%3D8.5.1-8892BF)
 ![PHPStan Level](https://img.shields.io/badge/PHPStan-level%208-brightgreen)
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/empiricompany/maho-ignition.svg?style=flat-square)](https://packagist.org/packages/empiricompany/maho-ignition)
@@ -11,7 +11,7 @@ Integrate [Spatie Ignition](https://github.com/spatie/ignition) error pages, opt
 
 ## Requirements
 
-- PHP 8.3 or newer
+- PHP 8.5.1 or newer
 - Maho with the `mage_run_installed_exception` and `mage_run_exception` events
 - `spatie/ignition` 1.15.1 or newer within the 1.x series
 
